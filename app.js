@@ -102,18 +102,21 @@
     d.scrollIntoView({ block: 'end' });
   }
 
-  // сколько методов лежит в наборе — считаем по самому набору, чтобы цифра не разошлась
-  function methodsCount() {
-    var m = window.METHODS_LIBRARY.match(/^\s*\d+\./gm);
-    return m ? m.length : 0;
+  // Подпись про методы собирается из самого набора: добавили метод — цифра изменилась.
+  function plural(n, forms) {
+    var a = n % 100, b = n % 10;
+    if (a > 10 && a < 20) { return forms[2]; }
+    if (b === 1) { return forms[0]; }
+    if (b >= 2 && b <= 4) { return forms[1]; }
+    return forms[2];
   }
 
-  function plural(n, one, few, many) {
-    var a = n % 100, b = n % 10;
-    if (a > 10 && a < 20) { return many; }
-    if (b === 1) { return one; }
-    if (b >= 2 && b <= 4) { return few; }
-    return many;
+  function methodsLine() {
+    var parts = (window.METHOD_GROUPS || []).map(function (g) {
+      return g.items.length + ' ' + plural(g.items.length, g.label);
+    });
+    return 'Используются методы курса «Креативное мышление для бизнеса»: ' +
+      parts.join(', ') + '.';
   }
 
   function renderSteps() {
@@ -125,11 +128,7 @@
       bar.appendChild(el);
     });
     var sub = $('genSub');
-    if (sub && !sub.textContent) {
-      var n = methodsCount();
-      sub.textContent = 'Используются методы курса «Креативное мышление для бизнеса» — ' +
-        n + ' ' + plural(n, 'метод', 'метода', 'методов');
-    }
+    if (sub && !sub.textContent) { sub.textContent = methodsLine(); }
     var cur = steps()[Math.min(state.step, steps().length - 1)];
     $('topSub').textContent = cur.label +
       ' · шаг ' + Math.min(state.step + 1, steps().length) + ' из ' + steps().length;
