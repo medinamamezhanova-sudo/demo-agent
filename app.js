@@ -87,6 +87,13 @@
       var saved = sessionStorage.getItem('demo-key');
       if (saved) { key = saved; return true; }
     } catch (e) {}
+    // Ключ для показа зашит в страницу: коллеги и клиенты заходят по голой ссылке.
+    if (window.DOSTUP && window.DOSTUP.length) {
+      try {
+        key = atob(window.DOSTUP.join(''));
+        if (key) { return true; }
+      } catch (e) {}
+    }
     return false;
   }
 
