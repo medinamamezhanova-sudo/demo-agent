@@ -63,6 +63,18 @@ html, body {
   letter-spacing: .01em;
 }
 .brand .name { max-width: 190px; }
+.gen { margin: 0 0 10px; }
+.gen-title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.gen-sub {
+  color: var(--grey);
+  font-size: 13px;
+  line-height: 1.35;
+  margin-top: 2px;
+}
 .stepname {
   color: var(--grey);
   font-size: 13px;
