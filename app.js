@@ -343,12 +343,16 @@
     var start = answer.search(/ЗАДАЧА:/);
     var txt = (start >= 0 ? answer.slice(start) : answer);
     txt = 'Протокол работы · Школа практической фасилитации\n\n' + txt;
-    if (navigator.clipboard) {
+    function rukami() {
+      // Если браузер не отдал буфер обмена — показываем текст, его копируют вручную.
+      window.prompt('Скопируйте текст протокола:', txt);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(function () {
         $('copyResult').textContent = 'Скопировано';
-      });
+      }, rukami);
     } else {
-      window.prompt('Скопируйте текст:', txt);
+      rukami();
     }
   }
 
