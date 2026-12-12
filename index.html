@@ -6,13 +6,15 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Решение за десять минут</title>
 <!-- ?v= меняем вместе с версией скриптов, иначе телефон покажет старое оформление -->
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 
 <header class="top">
-  <div class="top-title" id="topTitle">Решение за десять минут</div>
-  <div class="top-sub" id="topSub">Школа практической фасилитации</div>
+  <div class="brand">
+    <img class="mark" src="assets/logo-mark.png?v=1" alt="">
+    <span class="name">Школа практической фасилитации</span>
+  </div>
 </header>
 
 <main>
@@ -44,6 +46,7 @@
   <!-- Работа -->
   <section class="screen" id="scrChat" hidden>
     <div class="steps" id="stepsBar"></div>
+    <div class="stepname" id="topSub"></div>
     <div id="log" class="log"></div>
     <div id="busy" class="busy" hidden>Команда работает…</div>
     <div class="done" id="doneNote" hidden>Работа завершена. Протокол можно скопировать — или начать заново.</div>
@@ -76,7 +79,7 @@
 
 </main>
 
-<script src="data/prompts.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="data/prompts.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

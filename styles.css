@@ -54,8 +54,20 @@ html, body {
     var(--blue) 0 16.6%, var(--green) 16.6% 33.3%, var(--yellow) 33.3% 50%,
     var(--orange) 50% 66.6%, var(--pink) 66.6% 83.3%, var(--violet) 83.3% 100%);
 }
-.top-title { font-weight: 600; font-size: 17px; }
-.top-sub { color: var(--grey); font-size: 13px; }
+.brand { display: flex; align-items: center; gap: 9px; }
+.brand .mark { height: 38px; width: auto; display: block; flex: 0 0 auto; }
+.brand .name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
+.brand .name { max-width: 190px; }
+.stepname {
+  color: var(--grey);
+  font-size: 13px;
+  margin: -8px 0 14px;
+}
 
 main { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px 32px; }
 
@@ -118,7 +130,7 @@ h1 { font-size: 26px; line-height: 1.22; margin: 6px 0 12px; }
 .card span { color: var(--grey); font-size: 15px; }
 
 /* ход работы */
-.steps { display: flex; gap: 6px; margin-bottom: 16px; }
+.steps { display: flex; gap: 6px; margin-bottom: 10px; }
 .steps i { flex: 1; height: 5px; border-radius: 999px; background: var(--line); }
 .steps i.on { background: var(--blue); }
 
