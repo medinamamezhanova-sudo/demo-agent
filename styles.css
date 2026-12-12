@@ -1,0 +1,252 @@
+/* Оформление в стиле Школы практической фасилитации:
+   палитра бренда на светлом фоне, чёрного и серого мало, яркость без крика. */
+:root {
+  --yellow: #FFE34F;
+  --pink: #FF74B8;
+  --green: #A8DD3C;
+  --orange: #FFA53D;
+  --violet: #B58AE0;
+  --blue: #4CC2F0;
+
+  --ink: #1F2328;
+  --grey: #5E636B;
+  --bg: #FFFFFF;
+  --bg2: #F6F6F3;
+  --line: #E3E3DE;
+  --link: #1A7DB0;
+  --blue-soft: #F4FBFE;
+
+  --maxw: 620px;
+}
+
+* { box-sizing: border-box; }
+
+/* display: flex у блоков сильнее атрибута hidden — возвращаем ему силу */
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* шапка с фирменной радугой */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+}
+.top::before {
+  content: "";
+  display: block;
+  height: 5px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg,
+    var(--blue) 0 16.6%, var(--green) 16.6% 33.3%, var(--yellow) 33.3% 50%,
+    var(--orange) 50% 66.6%, var(--pink) 66.6% 83.3%, var(--violet) 83.3% 100%);
+}
+.top-title { font-weight: 600; font-size: 17px; }
+.top-sub { color: var(--grey); font-size: 13px; }
+
+main { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px 32px; }
+
+h1 { font-size: 26px; line-height: 1.22; margin: 6px 0 12px; }
+.muted { color: var(--grey); font-size: 16px; margin: 0 0 20px; }
+
+.field {
+  width: 100%;
+  padding: 14px;
+  font-size: 17px;
+  font-family: inherit;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.btn {
+  width: 100%;
+  padding: 15px 22px;
+  font-size: 17px;
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--yellow);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  margin-top: 6px;
+  min-height: 48px;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--grey);
+  font-weight: 500;
+  border: 1px solid var(--line);
+  margin-top: 10px;
+}
+.btn.small { font-size: 15px; padding: 11px 16px; min-height: 44px; }
+
+.row { display: flex; gap: 10px; }
+.row .btn { margin-top: 12px; }
+
+/* карточки выбора */
+.cards { display: flex; flex-direction: column; gap: 12px; }
+.card {
+  text-align: left;
+  width: 100%;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--blue);
+  border-radius: 16px;
+  background: var(--bg);
+  font-family: inherit;
+  font-size: 17px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.card + .card { border-left-color: var(--violet); }
+.card b { display: block; font-size: 18px; margin-bottom: 4px; }
+.card span { color: var(--grey); font-size: 15px; }
+
+/* ход работы */
+.steps { display: flex; gap: 6px; margin-bottom: 16px; }
+.steps i { flex: 1; height: 5px; border-radius: 999px; background: var(--line); }
+.steps i.on { background: var(--blue); }
+
+.log { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+.msg {
+  padding: 14px 16px;
+  border-radius: 16px;
+  font-size: 16px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.msg.agent { background: var(--blue-soft); }
+.msg.team { background: var(--bg2); }
+.msg.err { background: #FFE9F4; border: 1px solid var(--pink); }
+.msg .who {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--grey);
+  margin-bottom: 6px;
+}
+.msg img.shot { max-width: 100%; border-radius: 12px; margin-top: 10px; display: block; }
+
+/* роли в штурме — у каждой свой цвет бренда */
+.role { font-weight: 600; }
+.role.analyst { color: var(--link); }
+.role.gen { color: #C77B00; }
+.role.skeptic { color: #C9427E; }
+.role.practic { color: #5E8F13; }
+.role.facil { color: #7D52B2; }
+
+.tag { font-weight: 600; }
+.tag.case { color: #5E8F13; }
+.tag.assume { color: #C77B00; }
+.tag.nodata { color: #C9427E; }
+
+.busy { color: var(--grey); font-size: 15px; margin-bottom: 12px; }
+
+.done {
+  background: #FBFFF0;
+  border: 1px solid var(--green);
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+
+/* строка ввода: плюс — поле — микрофон — отправить */
+.composer {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+}
+.hint { color: var(--grey); font-size: 14px; margin-bottom: 8px; }
+
+.photo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg2);
+  border-radius: 14px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+.photo img { width: 46px; height: 46px; object-fit: cover; border-radius: 8px; }
+.photo span { flex: 1; color: var(--grey); }
+.photo button {
+  background: none;
+  border: none;
+  color: var(--link);
+  font-family: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 6px;
+  background: var(--bg);
+}
+.bar textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 140px;
+  padding: 10px 4px;
+  font-size: 17px;
+  font-family: inherit;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  line-height: 1.35;
+}
+.round {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.round svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.round.send { background: var(--blue); }
+.round.send svg { stroke: #fff; }
+.round.send:disabled { background: #D9EEF8; }
+.round.send:disabled svg { stroke: #9CC3D6; }
+.round.on { background: var(--pink); }
+.round.on svg { stroke: #fff; }
