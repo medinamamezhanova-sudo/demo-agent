@@ -22,7 +22,7 @@
   function $(id) { return document.getElementById(id); }
 
   function show(id) {
-    ['scrKey', 'scrStart', 'scrChat'].forEach(function (s) { $(s).hidden = (s !== id); });
+    ['scrKey', 'scrStart', 'scrChat', 'scrQR'].forEach(function (s) { $(s).hidden = (s !== id); });
     window.scrollTo(0, 0);
   }
 
@@ -454,6 +454,9 @@
     try { sessionStorage.setItem('demo-key', key); } catch (e) {}
     show('scrStart');
   };
+
+  $('showQR').onclick = function () { show('scrQR'); };
+  $('qrBack').onclick = function () { show('scrStart'); };
 
   $('startOwn').onclick = function () { startChat(); };
   $('startDemo').onclick = function () { startChat(PRIMER); };

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Решение за десять минут</title>
 <!-- ?v= меняем вместе с версией скриптов, иначе телефон покажет старое оформление -->
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -40,7 +40,17 @@
         <b>Показать на готовом примере</b>
         <span>Если ситуацию обсуждать не хотите</span>
       </button>
+      <button class="card" id="showQR">
+        <b>Показать QR-код</b>
+        <span>Чтобы участники открыли агента на своих телефонах</span>
+      </button>
     </div>
+  </section>
+
+  <!-- Карточка с QR для показа залу -->
+  <section class="screen" id="scrQR" hidden>
+    <div class="qr-card"><img src="assets/qr-card.png?v=1" alt="QR-код на страницу агента"></div>
+    <button class="btn ghost" id="qrBack">Назад</button>
   </section>
 
   <!-- Работа -->
@@ -83,8 +93,8 @@
 
 </main>
 
-<script src="data/dostup.js?v=7"></script>
-<script src="data/prompts.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="data/dostup.js?v=8"></script>
+<script src="data/prompts.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

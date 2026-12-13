@@ -274,3 +274,13 @@ h1 { font-size: 26px; line-height: 1.22; margin: 6px 0 12px; }
 .round.send:disabled svg { stroke: #9CC3D6; }
 .round.on { background: var(--pink); }
 .round.on svg { stroke: #fff; }
+
+/* карточка с QR: показываем целиком, без обрезки */
+.qr-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: #fff;
+}
+.qr-card img { display: block; width: 100%; height: auto; }
